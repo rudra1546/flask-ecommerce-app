@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — ShopFlask{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <a href="{{ url_for('index') }}" class="back-link">
+    <i class="bi bi-arrow-left"></i> Back to Shop
+  </a>
+
+  <div class="row mt-4 g-5 align-items-center">
+    <!-- Product Image -->
+    <div class="col-md-6">
+      <div class="detail-img-wrap">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="detail-img"/>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="col-md-6">
+      <span class="detail-category">{{ product.category }}</span>
+      <h2 class="detail-name mt-2">{{ product.name }}</h2>
+      <p class="detail-desc mt-3">{{ product.description }}</p>
+      <div class="detail-price mt-4">₹{{ "%.0f"|format(product.price) }}</div>
+      <a href="{{ url_for('add_to_cart', product_id=product.id) }}"
+         class="btn-add-detail mt-4">
+        <i class="bi bi-bag-plus me-2"></i>Add to Cart
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

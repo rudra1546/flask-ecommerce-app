@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Shop — ShopFlask{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO ── -->
+<section class="hero-section">
+  <div class="container">
+    <h1>Discover Great Products</h1>
+    <p>Quality items, honest prices. No fluff.</p>
+  </div>
+</section>
+
+<!-- ── CATEGORY FILTER ── -->
+<div class="container mt-4">
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{{ url_for('index') }}"
+       class="filter-btn {% if not selected %}active{% endif %}">All</a>
+    {% for cat in categories %}
+      <a href="{{ url_for('index', category=cat) }}"
+         class="filter-btn {% if selected == cat %}active{% endif %}">{{ cat }}</a>
+    {% endfor %}
+  </div>
+
+  <!-- ── PRODUCT GRID ── -->
+  <div class="row g-4">
+    {% for product in products %}
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <div class="product-card">
+        <a href="{{ url_for('product_detail', product_id=product.id) }}">
+          <div class="product-img-wrap">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-img"/>
+            <span class="product-category">{{ product.category }}</span>
+          </div>
+        </a>
+        <div class="product-body">
+          <h6 class="product-name">{{ product.name }}</h6>
+          <p class="product-desc">{{ product.description }}</p>
+          <div class="d-flex align-items-center justify-content-between mt-auto">
+            <span class="product-price">₹{{ "%.0f"|format(product.price) }}</span>
+            <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn-add">
+              <i class="bi bi-plus-lg"></i> Add
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center py-5 text-muted">
+      <i class="bi bi-box-seam fs-1 d-block mb-2"></i>
+      No products found in this category.
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
